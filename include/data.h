@@ -1,7 +1,9 @@
 #ifndef DATA_H__
 #define DATA_H__
 
-#define DATE_LEN 16
+#define MAX_CANDLES 10000
+#define DATE_LEN    16
+#define LINE_LEN    256
 
 typedef struct {
     char date[DATE_LEN];
@@ -18,13 +20,11 @@ typedef struct {
     int capacity;
 } Dataset;
 
-Dataset* dataset_create();
+Dataset* dataset_create(int initial_capacity);
+void dataset_free(Dataset* ds);
 
-int load_csv();
-
+int load_csv(Dataset* ds, const char* filename);
 void generate_sim_data();
-
-void free_candle_array();
 
 void print_candles();
 
