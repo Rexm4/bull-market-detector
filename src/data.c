@@ -2,6 +2,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#define ANSI_COLOR_RED   "\x1b[31m"
+#define ANSI_COLOR_GREEN "\x1b[32m"
+#define ANSI_COLOR_BLUE  "\x1b[34m"
+#define ANSI_COLOR_RESET "\x1b[0m"
+
 Dataset* dataset_create(int initial_capacity) {
     Dataset* ds = malloc(sizeof(Dataset));
     if (!ds) {
@@ -62,6 +67,46 @@ int load_csv(Dataset* ds, const char* filename) {
     return loaded;
 }
 
-void generate_sim_data() {}
+void generate_sim_data() {}  //TODO
 
-void print_candles() {}
+void print_candles(Dataset* ds, int n) {
+    if (!ds || ds->count == 0) {
+        printf("[DATA] Empty dataset\n");
+        return;
+    }
+
+    int limit = (n < ds->count) ? n : ds->count;
+
+    for (int i = 0; i < limit; i++) {
+        printf(ANSI_COLOR_BLUE "%-12s" ANSI_COLOR_RESET " | ", ds->candles[i].date);
+        printf(ANSI_COLOR_GREEN "O" ANSI_COLOR_RESET " %9.2lf | ", ds->candles[i].open);
+        printf(ANSI_COLOR_GREEN "H" ANSI_COLOR_RESET " %9.2lf | ", ds->candles[i].high);
+        printf(ANSI_COLOR_GREEN "L" ANSI_COLOR_RESET " %9.2lf | ", ds->candles[i].low);
+        printf(ANSI_COLOR_GREEN "C" ANSI_COLOR_RESET " %9.2lf | ", ds->candles[i].close);
+        printf(ANSI_COLOR_RED "V" ANSI_COLOR_RESET " %12ld\n", ds->candles[i].volume);
+    }
+}
+
+void dataset_print_summary(Dataset* ds) {
+    if (!ds || ds->count == 0) {
+        printf("[DATA] Empty dataset\n");
+        return;
+    }
+
+    double min_price = ds->candles[0].low;
+    double max_price = ds->candles[0].high;
+
+    for (int i = 0; i < ds->count; i++) {
+        if (ds->candles[i].low < min_price)
+            min_price = ds->candles[i].low;
+        if (ds->candles[i].high > max_price)
+            max_price = ds->candles[i].high;
+    }
+
+    printf("DATASET SUMMARY\n");
+    printf("Candles:   %d\n", ds->count);
+    printf("From:      %s\n", ds->candles[ds->count - 1].date);
+    printf("Until:     %s\n", ds->candles[0].date);
+    printf("Min price: %.2f\n", min_price);
+    printf("Max price: %.2f\n", max_price);
+}

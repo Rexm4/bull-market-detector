@@ -26,6 +26,7 @@ void dataset_free(Dataset* ds);
 int load_csv(Dataset* ds, const char* filename);
 void generate_sim_data();
 
-void print_candles();
+void print_candles(Dataset* ds, int n);
+void dataset_print_summary(Dataset* ds);
 
 #endif  //DATA_H__
