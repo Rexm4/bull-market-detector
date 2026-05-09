@@ -6,18 +6,18 @@
 #define LINE_LEN    256
 
 typedef struct {
-    char date[DATE_LEN];
-    double open;
-    double high;
-    double low;
-    double close;
-    long int volume;
+  char date[DATE_LEN];
+  double open;
+  double high;
+  double low;
+  double close;
+  long int volume;
 } Candle;
 
 typedef struct {
-    Candle* candles;
-    int count;
-    int capacity;
+  Candle* candles;
+  int count;
+  int capacity;
 } Dataset;
 
 Dataset* dataset_create(int initial_capacity);
