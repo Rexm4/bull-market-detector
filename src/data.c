@@ -1,11 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "colors.h"
 #include "data.h"
-
-#define ANSI_COLOR_RED   "\x1b[31m"
-#define ANSI_COLOR_GREEN "\x1b[32m"
-#define ANSI_COLOR_BLUE  "\x1b[34m"
-#define ANSI_COLOR_RESET "\x1b[0m"
 
 static int dataset_grow(Dataset* ds) {
   int new_cap = ds->capacity * 2;
@@ -102,6 +98,7 @@ void print_candles(Dataset* ds, int n) {
     printf(ANSI_COLOR_GREEN "C" ANSI_COLOR_RESET " %9.2lf | ", ds->candles[i].close);
     printf(ANSI_COLOR_RED "V" ANSI_COLOR_RESET " %12ld\n", ds->candles[i].volume);
   }
+  printf("\n");
 }
 
 void dataset_print_summary(Dataset* ds) {
@@ -126,4 +123,5 @@ void dataset_print_summary(Dataset* ds) {
   printf("Until:     %s\n", ds->candles[0].date);
   printf("Min price: %.2f\n", min_price);
   printf("Max price: %.2f\n", max_price);
+  printf("\n");
 }

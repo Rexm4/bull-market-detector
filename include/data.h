@@ -20,6 +20,12 @@ typedef struct {
   int capacity;
 } Dataset;
 
+typedef enum {
+  ORDER_UNKNOWN = 0,
+  ORDER_ASCENDING,
+  ORDER_DESCENDING,
+} DataOrder;
+
 Dataset* dataset_create(int initial_capacity);
 void dataset_free(Dataset* ds);
 
